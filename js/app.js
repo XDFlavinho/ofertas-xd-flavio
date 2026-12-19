@@ -1,3 +1,3 @@
-// Inicialização: monta opções de loja, primeira renderização e remove o botão de tema.
+// Inicialização: monta opções de loja e primeira renderização (botão de tema fica: violeta padrão x violeta profundo).
 storeOptions();render();
-document.body.classList.remove("dark");document.querySelectorAll("header button").forEach(function(b){if(/Tema/.test(b.textContent))b.remove();});
+document.body.classList.remove("dark");

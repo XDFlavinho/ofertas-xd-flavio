@@ -1,0 +1,20 @@
+/* vidro.css — Glassmorphism violeta reutilizável (toolbar, hero de números, painéis).
+   Só superfície de vidro; as cores vivem em tema-viola.css (carregado por último). */
+.vidro,.toolbar,.hero{
+ background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.045))!important;
+ border:1px solid var(--vidro-borda,rgba(196,181,253,.35))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -18px 34px rgba(124,58,237,.14),
+  0 20px 44px rgba(0,0,0,.38)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);
+ border-radius:24px;
+}
+.hero{overflow:hidden}
+.hero::before{
+ background:
+  radial-gradient(460px 280px at var(--mx,50%) var(--my,0%),rgba(232,121,249,.30),transparent 65%),
+  radial-gradient(520px 320px at 90% 110%,rgba(124,58,237,.35),transparent 62%)!important;
+}
+.toolbar{border-radius:22px}
+@media(max-width:640px){
+ .vidro,.toolbar,.hero{border-radius:18px}
+}

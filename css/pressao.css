@@ -1,0 +1,66 @@
+/* pressao.css — Variantes RGB do PC, medidor de pressão em pílula e payoff "PC LIGADO!".
+   A cor RGB escolhida vive em --rgb-a/--rgb-b na cena e persiste via js/pressao-pc.js. */
+.cena-pc{--rgb-a:#e879f9;--rgb-b:#a855f7;--pressao:0}
+.cena-pc[data-rgb="games"]{--rgb-a:#f0abfc;--rgb-b:#c026d3}
+.cena-pc[data-rgb="audio"]{--rgb-a:#a5b4fc;--rgb-b:#6366f1}
+.cena-pc[data-rgb="pc"]{--rgb-a:#e879f9;--rgb-b:#7c3aed}
+.cena-pc[data-rgb="perifericos"]{--rgb-a:#fda4af;--rgb-b:#e11d63}
+.variantes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.variantes button{
+ padding:8px 15px;border-radius:999px;cursor:pointer;font-weight:800;font-size:13px;
+ font-family:var(--fonte-corpo,sans-serif);color:#f5f0ff;
+ background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:none!important;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.variantes button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+ margin-right:7px;background:var(--cor-variante,#e879f9);box-shadow:0 0 10px var(--cor-variante,#e879f9)}
+.variantes button[data-variante="games"]{--cor-variante:#f0abfc}
+.variantes button[data-variante="audio"]{--cor-variante:#a5b4fc}
+.variantes button[data-variante="pc"]{--cor-variante:#e879f9}
+.variantes button[data-variante="perifericos"]{--cor-variante:#fda4af}
+.variantes button[aria-pressed="true"]{background:#fff;color:#2a0640;border-color:#fff;
+ box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cta-hero{
+ display:inline-block;margin-top:18px;padding:13px 26px;border-radius:999px;
+ background:#fff;color:#3b0764;font-weight:800;text-decoration:none;font-size:15px;
+ box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px rgba(192,38,211,.45);
+}
+.cta-hero:hover,.cta-hero:focus-visible{transform:translateY(-1px);outline:3px solid #e879f9;outline-offset:2px}
+.pressao{
+ position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:6;
+ display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;
+ background:rgba(18,4,31,.62);border:1px solid rgba(255,255,255,.4);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ font-family:var(--fonte-mono,monospace);font-size:11px;font-weight:700;
+ letter-spacing:.14em;text-transform:uppercase;color:#f5f0ff;white-space:nowrap;
+}
+.pressao .trilho{width:110px;height:8px;border-radius:999px;overflow:hidden;
+ background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+.pressao .trilho i{display:block;height:100%;width:calc(var(--pressao)*100%);
+ background:linear-gradient(90deg,#7c3aed,#c026d3,#f0abfc);border-radius:999px}
+.pc{transform:rotate(calc(var(--pc-inclina,0)*1deg))}
+.payoff{
+ position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:10px;text-align:center;padding:24px;pointer-events:none;
+ background:radial-gradient(720px 520px at 50% 42%,#a855f7,#9333ea 46%,#5b21b6 78%,#3b0764);
+ opacity:0;transition:opacity .28s ease;
+}
+.payoff.on{opacity:1}
+.payoff strong{
+ font-family:var(--fonte-titulo,Georgia,serif);font-weight:900;color:#fff;
+ font-size:clamp(54px,14vw,128px);line-height:.95;letter-spacing:.01em;
+ text-shadow:0 0 44px rgba(240,171,252,.9),0 10px 34px rgba(0,0,0,.45);
+}
+.payoff span{font-family:var(--fonte-mono,monospace);font-size:13px;font-weight:700;
+ letter-spacing:.22em;text-transform:uppercase;color:#f5d0fe}
+@media(max-width:820px){
+ .variantes{justify-content:center;flex-wrap:nowrap;gap:5px;margin-top:11px}
+ .variantes button{padding:6px 9px;font-size:11px;white-space:nowrap}
+ .cta-hero{margin-top:12px;padding:10px 20px;font-size:14px}
+ .pressao{bottom:98px}
+ .pressao .trilho{width:84px}
+}
+@media(prefers-reduced-motion:reduce){
+ .payoff{transition:none}
+ .pc{transform:none}
+}

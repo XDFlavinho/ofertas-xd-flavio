@@ -1,0 +1,304 @@
+/* pc-3d.css — Cena sticky do PC gamer violeta desenhado em CSS próprio (sem imagem externa).
+   O scroll controla --pc-rot (giro), --pc-open (vidro lateral abrindo), --pc-y (flutuação)
+   e --pc-progresso via js/pc-scroll.js. Toque no PC: treme, fans aceleram e estala brilho. */
+.cena-pc{
+ --pc-rot:-18deg;--pc-open:0;--pc-y:0px;--pc-progresso:0;
+ height:185vh;position:relative;z-index:1;
+}
+.cena-fixa{
+ position:sticky;top:var(--header-h,64px);
+ height:calc(100svh - var(--header-h,64px));min-height:540px;
+ display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);
+ padding:10px 4px 26px;overflow:visible;
+}
+.cena-texto{max-width:540px;text-align:left}
+.cena-eyebrow{
+ font-family:var(--fonte-mono,monospace);font-size:12px;font-weight:700;letter-spacing:.22em;
+ text-transform:uppercase;color:var(--magenta,#e879f9);margin-bottom:14px;
+ text-shadow:0 0 16px rgba(232,121,249,.6);
+}
+.cena-texto h1{
+ font-family:var(--fonte-titulo,Georgia,serif);font-weight:800;color:var(--texto,#f5f0ff);
+ font-size:clamp(36px,5.2vw,62px);line-height:1.04;letter-spacing:0;
+}
+.cena-texto h1 em{font-style:italic;color:var(--magenta,#e879f9);
+ text-shadow:0 0 22px rgba(232,121,249,.55)}
+.cena-texto p{color:var(--texto2,#d8ccf5);font-weight:600;font-size:16px;line-height:1.55;margin-top:16px;max-width:500px}
+.cena-texto p strong{color:#fff}
+.cena-dica{
+ display:inline-block;margin-top:20px;padding:9px 16px;border-radius:999px;
+ font-family:var(--fonte-mono,monospace);font-size:12px;font-weight:700;color:var(--lilas,#c4b5fd);
+ background:rgba(255,255,255,.07);border:1px solid rgba(196,181,253,.35);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cena-progresso{
+ position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
+ width:min(300px,60vw);height:5px;border-radius:999px;overflow:hidden;
+ background:rgba(255,255,255,.12);border:1px solid rgba(196,181,253,.3);
+}
+.cena-progresso i{display:block;height:100%;width:calc(var(--pc-progresso)*100%);
+ background:linear-gradient(90deg,#7c3aed,#e879f9);border-radius:999px}
+
+/* Palco e corpo do PC */
+.pc-palco{
+ --pc-w:min(330px,70vw);--pc-depth:calc(var(--pc-w)*.19);
+ position:relative;flex:none;width:var(--pc-w);
+ padding-bottom:34px;perspective:1150px;
+}
+.pc{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:8px}
+.pc:focus-visible{outline:3px solid var(--magenta,#e879f9);border-radius:22px}
+.pc-giro{
+ position:relative;width:var(--pc-w);height:calc(var(--pc-w)*1.18);
+ transform:translateX(var(--pc-x,0px)) rotateX(4deg) rotateY(var(--pc-rot)) translateY(var(--pc-y)) scale(var(--pc-escala,1));
+ transform-style:preserve-3d;will-change:transform;
+}
+.pc-caixa{
+ position:absolute;inset:0;border-radius:18px;overflow:hidden;
+ background:
+  repeating-linear-gradient(0deg,rgba(168,85,247,.10) 0 1px,transparent 1px 26px),
+  repeating-linear-gradient(90deg,rgba(168,85,247,.10) 0 1px,transparent 1px 26px),
+  linear-gradient(160deg,#2a0a4a,#170630 58%,#20083f);
+ border:1px solid rgba(196,181,253,.55);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 60px rgba(124,58,237,.45),
+  0 30px 60px rgba(0,0,0,.55),0 0 44px rgba(168,85,247,.4);
+}
+.pc-led{position:absolute;top:0;left:6%;right:6%;height:5px;border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,var(--rgb-b,#7c3aed),var(--rgb-a,#e879f9),var(--rgb-b,#a855f7));
+ box-shadow:0 0 18px rgba(232,121,249,.9)}
+.pc-cabos{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+
+/* Ventoinhas RGB girando */
+.fan{
+ border-radius:50%;flex:none;
+ border:3px solid rgba(196,181,253,.75);
+ background:
+  radial-gradient(circle,#1e0a38 0 17%,rgba(232,121,249,.9) 18% 21%,transparent 22%),
+  repeating-conic-gradient(from 0deg,var(--rgb-a,#e879f9) 0 17deg,rgba(124,58,237,.28) 17deg 51.4deg);
+ box-shadow:0 0 16px rgba(232,121,249,.65),inset 0 0 14px rgba(124,58,237,.8);
+ animation:fan-girar 1.7s linear infinite;
+}
+@keyframes fan-girar{to{transform:rotate(360deg)}}
+.pc.turbo .fan{animation-duration:.22s}
+
+/* Interior revelado quando o vidro abre */
+.pc-cooler{position:absolute;top:9%;left:8%;width:36%;aspect-ratio:1}
+.pc-cooler .fan{width:100%;height:100%}
+.pc-ram{position:absolute;top:8%;right:9%;display:flex;gap:5px;height:40%}
+.pc-ram i{
+ display:block;width:calc(var(--pc-w)*.045);height:100%;border-radius:4px;
+ background:linear-gradient(180deg,var(--rgb-a,#e879f9),var(--rgb-b,#7c3aed) 30%,#2a0a4a 32%,#3b1170);
+ border:1px solid rgba(196,181,253,.6);
+ box-shadow:0 0 12px rgba(232,121,249,.75);
+}
+.pc-gpu{
+ position:absolute;left:7%;bottom:27%;width:74%;height:15%;border-radius:10px;
+ background:linear-gradient(120deg,#3b1170,#1e0a38 55%,#4c1d95);
+ border:1px solid rgba(196,181,253,.6);
+ box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 20px rgba(168,85,247,.45);
+ display:flex;align-items:center;gap:8%;padding:0 6%;
+}
+.pc-gpu .fan{height:78%;aspect-ratio:1}
+.pc-gpu span{font-family:var(--fonte-mono,monospace);font-size:calc(var(--pc-w)*.04);
+ font-weight:700;letter-spacing:.14em;color:#f5f0ff;text-shadow:0 0 12px rgba(232,121,249,.8)}
+.pc-ssd{
+ position:absolute;right:8%;bottom:15%;width:30%;height:8.5%;border-radius:6px;
+ background:linear-gradient(120deg,#4c1d95,#2a0a4a);border:1px solid rgba(196,181,253,.6);
+ box-shadow:0 0 14px rgba(168,85,247,.5);
+ display:flex;align-items:center;justify-content:center;
+ font-family:var(--fonte-mono,monospace);font-size:calc(var(--pc-w)*.038);font-weight:700;
+ letter-spacing:.18em;color:var(--lilas,#c4b5fd);
+}
+.pc-fonte{
+ position:absolute;left:0;right:0;bottom:0;height:11%;
+ background:linear-gradient(180deg,rgba(12,3,24,.25),#0c0318);
+ border-top:1px solid rgba(196,181,253,.4);
+ display:flex;align-items:center;gap:10px;padding:0 7%;
+}
+.pc-fonte .fan{height:72%;aspect-ratio:1}
+.pc-fonte span{font-family:var(--fonte-mono,monospace);font-size:calc(var(--pc-w)*.036);
+ letter-spacing:.2em;color:var(--lilas,#c4b5fd)}
+
+/* Face frontal (3 fans) e topo, em 3D de verdade */
+.pc-frontal{
+ position:absolute;top:1.5%;left:100%;width:var(--pc-depth);height:97%;
+ transform-origin:left center;transform:rotateY(90deg);
+ border-radius:0 14px 14px 0;
+ background:linear-gradient(180deg,#2a0a4a,#14042a);
+ border:1px solid rgba(196,181,253,.55);
+ box-shadow:inset 0 0 26px rgba(124,58,237,.55);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+}
+.pc-frontal .fan{width:76%;aspect-ratio:1}
+.pc-topo{
+ position:absolute;left:2%;bottom:100%;width:96%;height:var(--pc-depth);
+ transform-origin:center bottom;transform:rotateX(90deg);
+ border-radius:14px 14px 0 0;
+ background:linear-gradient(90deg,#3b1170,#1e0a38);
+ border:1px solid rgba(196,181,253,.5);
+ box-shadow:inset 0 0 22px rgba(168,85,247,.5);
+}
+
+/* Lateral de vidro que se abre com a rolagem */
+.pc-vidro{
+ position:absolute;inset:0;border-radius:18px;z-index:3;
+ transform-origin:left center;
+ transform:rotateY(calc(var(--pc-open)*-68deg));
+ background:linear-gradient(115deg,rgba(255,255,255,.15),rgba(168,85,247,.08) 38%,
+  rgba(255,255,255,.05) 58%,rgba(232,121,249,.18));
+ border:1px solid rgba(216,204,245,.75);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 34px rgba(196,181,253,.22);
+ backface-visibility:hidden;
+}
+.pc-vidro::before{content:"";position:absolute;inset:0;border-radius:18px;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 44%,transparent 56%)}
+.pc-vidro::after{content:"";position:absolute;inset:10px;border-radius:12px;
+ background:
+  radial-gradient(circle 4px at 6px 6px,#d8ccf5 98%,transparent),
+  radial-gradient(circle 4px at calc(100% - 6px) 6px,#d8ccf5 98%,transparent),
+  radial-gradient(circle 4px at 6px calc(100% - 6px),#d8ccf5 98%,transparent),
+  radial-gradient(circle 4px at calc(100% - 6px) calc(100% - 6px),#d8ccf5 98%,transparent);
+ opacity:.9}
+.pc-marca{
+ position:absolute;left:7%;bottom:13.5%;text-align:left;
+ font-family:var(--fonte-mono,monospace);font-weight:700;letter-spacing:.34em;
+ font-size:calc(var(--pc-w)*.052);color:#fff;
+ text-shadow:0 0 18px rgba(232,121,249,.95),0 2px 8px rgba(0,0,0,.6);
+}
+
+/* Legendas dos componentes acendendo conforme o vidro abre */
+.pc-legenda{
+ position:absolute;z-index:4;pointer-events:none;white-space:nowrap;
+ font-family:var(--fonte-mono,monospace);font-size:11px;font-weight:700;color:#fff;
+ background:rgba(30,10,56,.78);border:1px solid rgba(232,121,249,.65);
+ border-radius:999px;padding:6px 11px 6px 9px;
+ box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 16px rgba(168,85,247,.4);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ opacity:calc(clamp(0,calc(var(--pc-open)*3 - var(--d,0)),1) * var(--pc-legendas,1));
+ transform:translateY(calc((1 - clamp(0,calc(var(--pc-open)*3 - var(--d,0)),1))*10px));
+}
+.pc-legenda::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+ background:var(--magenta,#e879f9);box-shadow:0 0 10px rgba(232,121,249,.95);margin-right:7px}
+.leg-fan{--d:.1;left:-14px;top:9%}
+.leg-ram{--d:.7;right:-12px;top:15%}
+.leg-gpu{--d:1.3;left:-16px;bottom:33%}
+.leg-ssd{--d:1.9;right:-8px;bottom:15%}
+
+/* Reflexo e sombra no chão */
+.pc-reflexo{
+ position:absolute;left:4%;right:4%;bottom:2px;height:44px;border-radius:50%;
+ background:radial-gradient(ellipse at center,var(--rgb-a,#e879f9),rgba(124,58,237,.28) 45%,transparent 72%);opacity:.55;
+ filter:blur(7px);pointer-events:none;
+}
+.pc-sombra{
+ position:absolute;left:10%;right:10%;bottom:16px;height:26px;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(0,0,0,.65),transparent 70%);
+ filter:blur(6px);pointer-events:none;
+}
+
+/* Estalo ao tocar: tremida + faíscas (sem som) */
+.pc.treme{animation:pc-treme .5s ease}
+@keyframes pc-treme{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 18%{transform:translate(-5px,2px) rotate(-1.1deg)}
+ 38%{transform:translate(5px,-3px) rotate(1.1deg)}
+ 58%{transform:translate(-4px,-2px) rotate(-.8deg)}
+ 78%{transform:translate(3px,2px) rotate(.6deg)}
+}
+.pc-estalo{position:absolute;left:50%;top:46%;z-index:5;pointer-events:none}
+.pc-estalo .faisca{
+ position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:2px;
+ background:var(--magenta,#e879f9);box-shadow:0 0 12px rgba(232,121,249,.95);
+ animation:faisca-voa .85s cubic-bezier(.16,.84,.44,1) forwards;
+}
+.pc-estalo .faisca.clara{background:#f5f0ff}
+@keyframes faisca-voa{
+ 0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+ 100%{opacity:0;transform:translate(var(--dx,40px),var(--dy,-40px)) rotate(var(--r,180deg)) scale(.2)}
+}
+
+@media(max-width:820px){
+ .cena-pc{height:178vh}
+ .cena-fixa{flex-direction:column;justify-content:center;gap:6px;padding-top:2px}
+ .cena-texto{text-align:center;max-width:560px}
+ .cena-eyebrow{font-size:11px;letter-spacing:.16em;margin-bottom:8px}
+ .cena-texto h1{font-size:clamp(27px,7.4vw,38px)}
+ .cena-texto p{font-size:12.5px;line-height:1.45;margin:9px auto 0}
+ .cena-dica{margin-top:10px;font-size:11px;padding:7px 12px}
+ .pc-palco{--pc-w:min(248px,63vw)}
+ .leg-fan{left:-6px}.leg-gpu{left:-8px}.leg-ram{right:-6px}.leg-ssd{right:-4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cena-pc{height:auto;--pc-rot:-6deg;--pc-open:.45}
+ .cena-fixa{position:relative;height:auto;min-height:0;padding:34px 4px 44px}
+ .fan{animation:none}
+ .pc.treme{animation:none}
+ .pc-estalo{display:none}
+ .cena-progresso{display:none}
+}
+
+/* ===== Inspeção da referência: hero violeta vivo, nome gigante, traseira, órbitas ===== */
+.cena-pc{
+ background:
+  radial-gradient(820px 560px at 68% 38%,#a855f7,#9333ea 42%,transparent 72%),
+  radial-gradient(700px 520px at 12% 20%,rgba(192,38,211,.55),transparent 64%),
+  linear-gradient(180deg,#3b0764,#5b21b6 34%,#2a0a4a 78%,#12041f);
+ border-radius:28px;margin-top:14px;overflow:clip;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.45);
+}
+.nome-gigante{
+ position:absolute;left:50%;top:46%;z-index:0;pointer-events:none;white-space:nowrap;
+ font-family:var(--fonte-titulo,Georgia,serif);font-weight:900;letter-spacing:.01em;
+ font-size:clamp(120px,19vw,270px);line-height:1;color:rgba(255,255,255,.27);
+ text-shadow:0 0 60px rgba(192,38,211,.45);
+ transform:translate(-50%,-50%) scale(calc(1 + var(--pc-progresso)*0.85));
+ opacity:calc(1 - var(--pc-progresso)*0.55);
+}
+.cena-fixa{z-index:1}
+.cena-texto{
+ opacity:clamp(.18,calc(1.15 - var(--pc-progresso)*1.5),1);
+ transform:translateY(calc(var(--pc-progresso)*-26px));
+}
+.pc-traseira{
+ position:absolute;inset:0;border-radius:18px;
+ transform:translateZ(calc(var(--pc-depth)*-1)) rotateY(180deg);
+ background:
+  radial-gradient(circle at 30% 24%,transparent 0 52px,rgba(196,181,253,.5) 53px 55px,transparent 56px),
+  repeating-linear-gradient(0deg,rgba(196,181,253,.28) 0 3px,transparent 3px 12px),
+  linear-gradient(160deg,#241040,#12041f 70%);
+ border:1px solid rgba(196,181,253,.55);
+ box-shadow:inset 0 0 44px rgba(0,0,0,.65);
+ backface-visibility:hidden;
+}
+.pc-traseira::before{content:"";position:absolute;left:8%;bottom:9%;width:52%;height:26%;
+ border-radius:8px;border:1px solid rgba(196,181,253,.5);
+ background:repeating-linear-gradient(90deg,rgba(196,181,253,.4) 0 4px,transparent 4px 11px),
+  linear-gradient(180deg,#2a0a4a,#170630)}
+.pc-traseira::after{content:"XD-FLAVIO";position:absolute;right:7%;top:7%;
+ font-family:var(--fonte-mono,monospace);font-size:11px;font-weight:700;letter-spacing:.24em;
+ color:var(--lilas,#c4b5fd)}
+.pc-orbita{
+ position:absolute;left:50%;top:44%;z-index:0;pointer-events:none;border-radius:50%;
+ border:1.5px solid rgba(240,171,252,.75);
+ box-shadow:0 0 18px rgba(192,38,211,.5);
+ opacity:var(--pc-orbita,0);
+}
+.pc-orbita.o1{width:135%;height:44%;transform:translate(-50%,-50%) rotate(-14deg);
+ animation:orbita-gira 9s linear infinite}
+.pc-orbita.o2{width:122%;height:58%;transform:translate(-50%,-50%) rotate(11deg);
+ border-color:rgba(196,181,253,.6);animation:orbita-gira 13s linear infinite reverse}
+@keyframes orbita-gira{from{margin-left:-7px}50%{margin-left:7px}to{margin-left:-7px}}
+@media(max-width:820px){
+ .cena-pc{border-radius:22px}
+ .nome-gigante{font-size:29vw;top:67%}
+ .cena-texto{opacity:clamp(.3,calc(1.15 - var(--pc-progresso)*1.5),1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .nome-gigante{transform:translate(-50%,-50%);opacity:.8}
+ .cena-texto{opacity:1;transform:none}
+ .pc-orbita{display:none}
+}
+@media(min-width:821px){
+ .cena-texto h1{font-size:clamp(36px,4.4vw,54px)}
+ .cena-texto p{margin-top:12px}
+}

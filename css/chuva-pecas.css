@@ -1,0 +1,9 @@
+/* chuva-pecas.css — Canvas fixo da chuva de peças (RAM/SSD/fan/GPU/CPU) atrás do conteúdo.
+   Nunca bloqueia clique nem leitura: pointer-events none, z-index baixo, opacidade baixa. */
+#chuva-pecas{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none;opacity:.48;
+}
+@media(prefers-reduced-motion:reduce){
+ #chuva-pecas{display:none}
+}
