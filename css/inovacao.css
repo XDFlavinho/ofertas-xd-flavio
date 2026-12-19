@@ -1,0 +1,46 @@
+/* Inovação Achadinhos: hero spotlight/bento/marquee, toolbar sticky, reveal, estado vazio, toast. */
+/* ===== Inovação 2026-12-19 (aditivo, não altera dados/preços/links) ===== */
+.hero{position:relative;overflow:hidden;border:3px solid #000;border-radius:24px;
+ background:linear-gradient(180deg,#fff,#eaf4ff);box-shadow:8px 8px 0 #0047FF;
+ padding-left:18px;padding-right:18px;margin-top:18px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(420px 260px at var(--mx,50%) var(--my,0%),rgba(0,194,255,.35),transparent 65%),
+ repeating-linear-gradient(0deg,rgba(0,71,255,.06) 0 1px,transparent 1px 34px),
+ repeating-linear-gradient(90deg,rgba(0,71,255,.06) 0 1px,transparent 1px 34px)}
+.hero>*{position:relative}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:860px;margin:20px auto 4px}
+.bento .celula{background:#fff;border:3px solid #000;border-radius:16px;box-shadow:4px 4px 0 #0047FF;padding:12px 8px}
+.bento .celula b{display:block;font-size:clamp(20px,4.5vw,30px);font-weight:950;color:#0047FF;line-height:1}
+.bento .celula span{font-size:13px;font-weight:800;color:#000}
+.marquee{overflow:hidden;max-width:860px;margin:14px auto 2px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-trilho{display:flex;gap:8px;width:max-content;animation:marquee-rolar 36s linear infinite;padding:4px 0}
+.marquee:hover .marquee-trilho{animation-play-state:paused}
+.marquee button{flex:none;font-weight:900;border:2px solid #000;background:#fff;box-shadow:3px 3px 0 #000}
+.marquee button:hover{background:#eaf4ff}
+@keyframes marquee-rolar{to{transform:translateX(-50%)}}
+.toolbar{position:sticky;top:calc(var(--header-h,64px) + 8px);z-index:8}
+.toolbar .filters{scrollbar-width:none}
+.toolbar .filters::-webkit-scrollbar{display:none}
+#favToggle[aria-pressed="true"]{background:#0047FF;color:#fff;font-weight:900;border-color:#000}
+.card{cursor:pointer}
+.card .actions .share-btn{font-weight:900}
+.card-novo{animation:card-entra .45s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes card-entra{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.empty{border:3px dashed #0047FF;border-radius:20px;background:#eaf4ff;color:#000;font-weight:700;
+ max-width:640px;margin:18px auto;padding:34px 20px}
+.empty .limpar-filtros{display:block;margin:16px auto 0;background:#0047FF;color:#fff;font-weight:900;
+ border:2px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer}
+.sentinela{height:8px}
+.carregando{display:none;max-width:420px;margin:14px auto;height:14px;border-radius:999px;border:2px solid #000;
+ background:linear-gradient(90deg,#eaf4ff 25%,#00C2FF 50%,#eaf4ff 75%);background-size:200% 100%;
+ animation:brilho 1s linear infinite}
+.carregando.on{display:block}
+@keyframes brilho{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+ background:#000;color:#fff;border:3px solid #00C2FF;border-radius:999px;padding:12px 20px;font-weight:900;
+ z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{bottom:calc(16px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:31}
+#top.mostrar{opacity:1;pointer-events:auto}
+.support-corner{bottom:calc(16px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid #00C2FF;outline-offset:2px}

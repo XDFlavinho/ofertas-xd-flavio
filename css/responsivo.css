@@ -1,0 +1,17 @@
+/* Ajustes de celular (390px sem overflow) e prefers-reduced-motion do Achadinhos. */
+/* ===== Responsivo + movimento reduzido (inovação) ===== */
+@media(max-width:640px){
+ .bento{grid-template-columns:repeat(2,1fr)}
+ .toolbar{padding:12px;border-radius:16px}
+ .toolbar .filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}
+ .toolbar .filters button,.toolbar .filters select{flex:none}
+ .toolbar .filters select{max-width:46vw}
+ .hero{box-shadow:5px 5px 0 #0047FF;border-radius:18px}
+ body{padding-bottom:110px}
+ .support-corner{max-width:calc(100vw - 118px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .marquee-trilho,.card-novo,.carregando{animation:none!important}
+ .toast,#top{transition:none}
+ html{scroll-behavior:auto}
+}
