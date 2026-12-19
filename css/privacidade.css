@@ -1,9 +1,21 @@
 /* privacidade.css — estilo da página de privacidade do Achadinhos XD-Flavio.
-   Identidade brutalista branco/preto/azul elétrico, igual ao site principal. */
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;line-height:1.7}
-main{max-width:860px;margin:auto;padding:28px 20px 60px}
+   Identidade brutalista branco/preto/azul elétrico, igual ao site principal.
+   Tipografia fluida: proporcional no celular 9:16, sem overflow. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+ margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;
+ font-size:16px;line-height:1.65;overflow-wrap:break-word;
+}
+main{max-width:860px;margin:auto;padding:clamp(20px,5vw,32px) clamp(16px,5vw,24px) 56px}
 a{color:#0047ff;font-weight:700}
-h1{line-height:1.15;text-transform:uppercase}
+main>p:first-child a{display:inline-block;padding:8px 4px;min-height:40px}
+h1{
+ font-size:clamp(27px,7vw,40px);font-weight:900;line-height:1.12;
+ text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 14px;
+}
 h1 span{color:#0047ff}
-h2{margin-top:32px}
-footer{margin-top:40px}
+h2{font-size:clamp(20px,5vw,26px);font-weight:900;line-height:1.2;margin:30px 0 8px}
+p,li{font-size:clamp(15px,4vw,16px)}
+ul{padding-left:22px}
+footer{margin-top:40px;font-size:14px;color:#26303d}

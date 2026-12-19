@@ -1,0 +1,150 @@
+/* pc-abertura.css — Splash de abertura: PC gamer de vidro ligado (azul elétrico),
+   desenho próprio em CSS/SVG reaproveitado da prévia e recolorido pro azul.
+   Aparece só ao abrir, some sozinho (js/pc-abertura.js) e nunca volta.
+   Não trava a rolagem: sem overflow no body, touch-action pan-y no overlay. */
+.pc-abertura{
+ --pc-w:min(252px,64vw,48svh);
+ position:fixed;inset:0;z-index:999;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:14px;padding:20px 16px;text-align:center;cursor:pointer;
+ background:
+  radial-gradient(520px 380px at 50% 42%,rgba(0,194,255,.22),transparent 68%),
+  repeating-linear-gradient(0deg,rgba(0,71,255,.07) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(90deg,rgba(0,71,255,.07) 0 1px,transparent 1px 34px),
+  #fff;
+ touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ /* Rede de segurança: se o JS falhar, o splash some sozinho mesmo assim. */
+ animation:pc-abertura-entra .35s ease both,pc-abertura-sumir .4s ease 3.15s forwards;
+ transition:opacity .45s ease;
+}
+@keyframes pc-abertura-entra{from{opacity:0}to{opacity:1}}
+@keyframes pc-abertura-sumir{to{opacity:0;visibility:hidden;pointer-events:none}}
+.pc-abertura-saindo{opacity:0;pointer-events:none}
+.pc-abertura-eyebrow{
+ font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#0047FF;
+}
+.pc-abertura-titulo{
+ font-size:clamp(20px,5.6vw,28px);font-weight:950;line-height:1.12;
+ text-transform:uppercase;letter-spacing:-.02em;color:#000;
+}
+.pc-abertura-titulo span{color:#0047FF}
+.pc-abertura-dica{font-size:13px;font-weight:800;color:#26303d}
+
+/* Palco e corpo do PC (proporcional: no máx. 64% da largura do celular) */
+.pc-abertura-palco{position:relative;width:var(--pc-w);padding-bottom:26px}
+.pc-abertura-pc{
+ position:relative;width:100%;height:calc(var(--pc-w)*1.18);
+ animation:pc-abertura-flutua 2.6s ease-in-out infinite;
+}
+@keyframes pc-abertura-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pc-abertura-gabinete{
+ position:absolute;top:0;bottom:0;left:0;right:13%;
+ border:3px solid #000;border-radius:16px;overflow:hidden;
+ background:
+  repeating-linear-gradient(0deg,rgba(0,194,255,.10) 0 1px,transparent 1px 26px),
+  repeating-linear-gradient(90deg,rgba(0,194,255,.10) 0 1px,transparent 1px 26px),
+  linear-gradient(160deg,#062a6e,#03163d 58%,#04205c);
+ box-shadow:inset 0 0 52px rgba(0,71,255,.5),6px 6px 0 #0047FF,0 0 34px rgba(0,194,255,.45);
+}
+.pc-abertura-led{
+ position:absolute;top:0;left:6%;right:6%;height:5px;border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,#0047FF,#00C2FF,#0047FF);
+ box-shadow:0 0 16px rgba(0,194,255,.95);
+}
+.pc-abertura-cabos{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+
+/* Ventoinhas RGB azuis girando */
+.pc-abertura-fan{
+ border-radius:50%;flex:none;
+ border:3px solid rgba(0,194,255,.8);
+ background:
+  radial-gradient(circle,#03163d 0 17%,rgba(0,194,255,.95) 18% 21%,transparent 22%),
+  repeating-conic-gradient(from 0deg,#00C2FF 0 17deg,rgba(0,71,255,.3) 17deg 51.4deg);
+ box-shadow:0 0 14px rgba(0,194,255,.65),inset 0 0 12px rgba(0,71,255,.8);
+ animation:pc-abertura-girar 1.7s linear infinite;
+}
+@keyframes pc-abertura-girar{to{transform:rotate(360deg)}}
+
+/* Interior: cooler, RAM, GPU, SSD e fonte */
+.pc-abertura-cooler{position:absolute;top:9%;left:8%;width:36%;aspect-ratio:1}
+.pc-abertura-cooler .pc-abertura-fan{width:100%;height:100%}
+.pc-abertura-ram{position:absolute;top:8%;right:9%;display:flex;gap:5px;height:40%}
+.pc-abertura-ram i{
+ display:block;width:calc(var(--pc-w)*.045);height:100%;border-radius:4px;
+ background:linear-gradient(180deg,#00C2FF,#0047FF 30%,#062a6e 32%,#0a3a8f);
+ border:1px solid rgba(0,194,255,.65);
+ box-shadow:0 0 11px rgba(0,194,255,.75);
+}
+.pc-abertura-gpu{
+ position:absolute;left:7%;bottom:27%;width:74%;height:15%;border-radius:10px;
+ background:linear-gradient(120deg,#0a3a8f,#03163d 55%,#0047FF);
+ border:1px solid rgba(0,194,255,.65);
+ box-shadow:0 10px 22px rgba(0,0,0,.5),0 0 18px rgba(0,71,255,.5);
+ display:flex;align-items:center;gap:8%;padding:0 6%;
+}
+.pc-abertura-gpu .pc-abertura-fan{height:78%;aspect-ratio:1}
+.pc-abertura-gpu span{
+ font-size:calc(var(--pc-w)*.042);font-weight:900;letter-spacing:.14em;color:#fff;
+ text-shadow:0 0 11px rgba(0,194,255,.9);
+}
+.pc-abertura-ssd{
+ position:absolute;right:8%;bottom:15%;width:30%;height:8.5%;border-radius:6px;
+ background:linear-gradient(120deg,#0047FF,#062a6e);
+ border:1px solid rgba(0,194,255,.65);box-shadow:0 0 13px rgba(0,194,255,.5);
+ display:flex;align-items:center;justify-content:center;
+ font-size:calc(var(--pc-w)*.04);font-weight:900;letter-spacing:.18em;color:#bfe9ff;
+}
+.pc-abertura-fonte{
+ position:absolute;left:0;right:0;bottom:0;height:11%;
+ background:linear-gradient(180deg,rgba(2,10,30,.25),#020a1e);
+ border-top:1px solid rgba(0,194,255,.45);
+ display:flex;align-items:center;gap:10px;padding:0 7%;
+}
+.pc-abertura-fonte .pc-abertura-fan{height:72%;aspect-ratio:1}
+.pc-abertura-fonte span{
+ font-size:calc(var(--pc-w)*.038);font-weight:800;letter-spacing:.2em;color:#bfe9ff;
+}
+
+/* Frente com 3 fans + lateral de vidro com reflexo */
+.pc-abertura-frontal{
+ position:absolute;top:1.5%;right:0;width:13%;height:97%;
+ border:3px solid #000;border-radius:0 14px 14px 0;
+ background:linear-gradient(180deg,#062a6e,#03163d);
+ box-shadow:inset 0 0 22px rgba(0,71,255,.6),4px 4px 0 #0047FF;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+}
+.pc-abertura-frontal .pc-abertura-fan{width:76%;aspect-ratio:1;border-width:2px}
+.pc-abertura-vidro{
+ position:absolute;top:0;bottom:0;left:0;right:13%;border-radius:16px;z-index:3;
+ background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(0,194,255,.08) 38%,
+  rgba(255,255,255,.05) 58%,rgba(0,71,255,.16));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 30px rgba(0,194,255,.22);
+ pointer-events:none;
+}
+.pc-abertura-vidro::before{
+ content:"";position:absolute;inset:0;border-radius:16px;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 44%,transparent 56%);
+}
+.pc-abertura-marca{
+ position:absolute;left:7%;bottom:13.5%;
+ font-size:calc(var(--pc-w)*.052);font-weight:900;letter-spacing:.3em;color:#fff;
+ text-shadow:0 0 16px rgba(0,194,255,.95),0 2px 8px rgba(0,0,0,.6);
+}
+.pc-abertura-sombra{
+ position:absolute;left:8%;right:8%;bottom:4px;height:24px;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(0,71,255,.45),transparent 70%);
+ filter:blur(6px);pointer-events:none;
+}
+
+/* Telas baixas (celular deitado): PC menor pra caber tudo */
+@media(max-height:520px){
+ .pc-abertura{--pc-w:min(170px,44vw,40svh);gap:8px}
+ .pc-abertura-dica{display:none}
+}
+
+/* Movimento reduzido: sem animação nenhuma, some rápido pelo JS (~1s) */
+@media(prefers-reduced-motion:reduce){
+ .pc-abertura{animation:none;transition:none}
+ .pc-abertura-pc,.pc-abertura-fan{animation:none}
+}

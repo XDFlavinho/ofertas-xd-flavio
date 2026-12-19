@@ -5,97 +5,58 @@
 <meta property="og:title" content="Achadinhos XD-Flavio"><meta property="og:description" content="Ofertas de PC e games selecionadas."><meta property="og:type" content="website"><meta property="og:url" content="https://xdflavinho.github.io/ofertas-xd-flavio/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Achadinhos XD-Flavio","url":"https://xdflavinho.github.io/ofertas-xd-flavio/"}</script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600..900;1,6..96,600..900&family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/tema-brutalista.css">
 <link rel="stylesheet" href="css/componentes.css">
 <link rel="stylesheet" href="css/inovacao.css">
 <link rel="stylesheet" href="css/responsivo.css">
-<link rel="stylesheet" href="css/vidro.css">
-<link rel="stylesheet" href="css/pc-3d.css">
-<link rel="stylesheet" href="css/chuva-pecas.css">
-<link rel="stylesheet" href="css/tema-viola.css">
-<link rel="stylesheet" href="css/pressao.css">
+<link rel="stylesheet" href="css/pc-abertura.css">
 
 </head><body>
-<canvas id="chuva-pecas" aria-hidden="true"></canvas>
+<div class="pc-abertura" id="pcAbertura" aria-hidden="true">
+<p class="pc-abertura-eyebrow">XD-Flavio · PC &amp; Games</p>
+<div class="pc-abertura-palco">
+<div class="pc-abertura-pc">
+<div class="pc-abertura-gabinete">
+<div class="pc-abertura-led"></div>
+<svg class="pc-abertura-cabos" viewBox="0 0 300 354" preserveAspectRatio="none" focusable="false">
+<path d="M96 92 C 170 60, 210 120, 252 96" fill="none" stroke="#00C2FF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M84 210 C 150 180, 196 236, 258 206" fill="none" stroke="#0047FF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M120 300 C 180 272, 220 306, 262 288" fill="none" stroke="#7dd8ff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+</svg>
+<div class="pc-abertura-cooler"><div class="pc-abertura-fan"></div></div>
+<div class="pc-abertura-ram"><i></i><i></i><i></i><i></i></div>
+<div class="pc-abertura-gpu"><div class="pc-abertura-fan"></div><div class="pc-abertura-fan"></div><span>GPU</span></div>
+<div class="pc-abertura-ssd">SSD</div>
+<div class="pc-abertura-fonte"><div class="pc-abertura-fan"></div><span>FONTE</span></div>
+</div>
+<div class="pc-abertura-frontal"><div class="pc-abertura-fan"></div><div class="pc-abertura-fan"></div><div class="pc-abertura-fan"></div></div>
+<div class="pc-abertura-vidro"><span class="pc-abertura-marca">XD-FLAVIO</span></div>
+</div>
+<div class="pc-abertura-sombra"></div>
+</div>
+<p class="pc-abertura-titulo">Bora caçar <span>oferta boa.</span></p>
+<p class="pc-abertura-dica">Toque pra entrar · some sozinho em instantes</p>
+</div>
+<script src="js/pc-abertura.js"></script>
 <header><div class="wrap row"><div class="logo">Achadinhos <span>XD-Flavio</span></div><span class="espacador"></span>
 <button onclick="document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':''}catch(e){}">🌙 Tema</button>
 <button onclick="showFavs()">♥ Minha lista (<span id="favCount">0</span>)</button></div></header>
 <main class="wrap">
-<section class="cena-pc" id="cenaPc" data-rgb="pc" aria-label="PC gamer violeta dos Achadinhos">
-<div class="nome-gigante" aria-hidden="true">XD-FLAVIO</div>
-<div class="cena-fixa">
-<div class="cena-texto">
-<p class="cena-eyebrow">XD-Flavio · PC &amp; Games</p>
-<h1>Achadinho bom é igual <em>crush</em>: some rápido.<br>Segura o seu antes que outro pegue.</h1>
-<p><strong>3.551 ofertas</strong> na Shopee, AliExpress, KaBuM e Mercado Livre. Preço conferido, link direto, sem enrolação — porque ninguém merece pagar caro e ainda sair com a peça errada. Posso receber comissão pelos links, sem custo extra pra você.</p>
-<span class="cena-dica">Rola pra girar o PC · toca pra estalar ⚡</span>
-<div class="variantes" role="group" aria-label="Cor RGB do PC">
-<button type="button" data-variante="games" aria-pressed="false">Games</button>
-<button type="button" data-variante="audio" aria-pressed="false">Áudio</button>
-<button type="button" data-variante="pc" aria-pressed="true">PC</button>
-<button type="button" data-variante="perifericos" aria-pressed="false">Periféricos</button>
-</div>
-<a class="cta-hero" href="#listTitle">Ver as ofertas ↓</a>
-</div>
-<div class="pc-palco">
-<div class="pc-orbita o1" aria-hidden="true"></div>
-<div class="pc-orbita o2" aria-hidden="true"></div>
-<div class="pc" id="pcGamer" role="button" tabindex="0" aria-label="PC gamer violeta: toque para tremer, acelerar as ventoinhas e estalar brilho">
-<div class="pc-sombra" aria-hidden="true"></div>
-<div class="pc-giro" aria-hidden="true">
-<div class="pc-caixa">
-<div class="pc-led"></div>
-<svg class="pc-cabos" viewBox="0 0 300 354" preserveAspectRatio="none" focusable="false">
-<path d="M96 92 C 170 60, 210 120, 252 96" fill="none" stroke="#e879f9" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-<path d="M84 210 C 150 180, 196 236, 258 206" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<path d="M120 300 C 180 272, 220 306, 262 288" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" opacity=".65"/>
-</svg>
-<div class="pc-cooler"><div class="fan"></div></div>
-<div class="pc-ram"><i></i><i></i><i></i><i></i></div>
-<div class="pc-gpu"><div class="fan"></div><div class="fan"></div><span>GPU</span></div>
-<div class="pc-ssd">SSD</div>
-<div class="pc-fonte"><div class="fan"></div><span>FONTE</span></div>
-</div>
-<div class="pc-traseira"></div>
-<div class="pc-frontal"><div class="fan"></div><div class="fan"></div><div class="fan"></div></div>
-<div class="pc-topo"></div>
-<div class="pc-vidro"><span class="pc-marca">XD-FLAVIO</span></div>
-</div>
-<span class="pc-legenda leg-fan">Fans RGB</span>
-<span class="pc-legenda leg-ram">Memória RAM</span>
-<span class="pc-legenda leg-gpu">Placa de vídeo</span>
-<span class="pc-legenda leg-ssd">SSD rápido</span>
-<div class="pc-estalo" aria-hidden="true"></div>
-</div>
-<div class="pc-reflexo" aria-hidden="true"></div>
-</div>
-<div class="pressao" aria-hidden="true"><span>Pressão</span><span class="trilho"><i></i></span><span>chacoalha o PC</span></div>
-<div class="cena-progresso" aria-hidden="true"><i></i></div>
-</div>
-</section>
-<section class="hero">
-<p class="secao-rotulo">01 · Números e categorias</p>
+<section class="hero"><h1>Achadinho bom é igual crush: some rápido.<br>Segura o seu antes que outro pegue.</h1><p><strong>3.551 ofertas</strong> na Shopee, AliExpress, KaBuM e Mercado Livre. Preço conferido, link direto, sem enrolação — porque ninguém merece pagar caro e ainda sair com a peça errada. Posso receber comissão pelos links, sem custo extra pra você.</p>
 <div class="toolbar" aria-label="Buscar e filtrar ofertas"><input class="search" id="q" type="search" placeholder="Buscar produto... ex: PS5, monitor, SSD" aria-label="Buscar produto">
 <div class="filters" id="cats"></div>
 <div class="filters"><select id="store"><option value="">Todas as lojas</option><option>Mercado Livre</option></select>
 <select id="price"><option value="0">Qualquer preço</option><option value="100">Até R$ 100</option><option value="500">Até R$ 500</option><option value="1500">Até R$ 1.500</option><option value="999999">Acima de R$ 1.500</option></select>
 <select id="sort"><option value="">Ordenar: relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="off">Maior desconto (selo)</option></select></div></div></section>
-<p class="secao-rotulo">02 · Lojas</p>
 <nav class="store-picker" id="stores" aria-label="Selecionar loja"></nav>
-<p class="secao-rotulo">03 · Ofertas</p>
 <section id="special"></section>
 <h2 id="listTitle">Todas as ofertas</h2><p class="count" id="count"></p><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>Nada encontrado. Tenta outra busca.</div>
 <button id="more" type="button" onclick="showMore()" hidden>Mostrar mais ofertas</button>
 </main>
 <footer><div class="wrap">
-<div class="rodape-gigante" aria-hidden="true">XD-FLAVIO</div>
 Achadinhos XD-Flavio · Preços podem mudar na loja · Links de afiliado: posso receber comissão sem custo extra pra você.<br><a href="https://orcamento-xdflavio.netlify.app" class="link-rodape">Precisa de assistência técnica? InfoTec EF</a> · <a href="privacidade.html" class="link-rodape">Privacidade e cookies</a></div></footer>
-<a class="support-corner" href="https://livepix.gg/xdflaviooo" target="_blank" rel="noopener" aria-label="Apoie o XD-Flavio via LivePix"><span class="heart" aria-hidden="true">💜</span><span><strong>Apoie o XD-Flavio</strong><small>Fortalece o canal com uma doação via LivePix</small></span><span class="go" aria-hidden="true">→</span></a>
+<a class="support-corner" href="https://livepix.gg/xdflaviooo" target="_blank" rel="noopener" aria-label="Apoie o XD-Flavio via LivePix"><span class="heart" aria-hidden="true">💚</span><span><strong>Apoie o XD-Flavio</strong><small>Fortalece o canal com uma doação via LivePix</small></span><span class="go" aria-hidden="true">→</span></a>
 <button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑ Topo</button>
 <script src="dados/shopee.js"></script>
 <script src="dados/aliexpress.js"></script>
@@ -111,9 +72,4 @@ Achadinhos XD-Flavio · Preços podem mudar na loja · Links de afiliado: posso 
 <script src="js/app.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/compartilhar.js"></script>
-<script src="js/animacoes.js"></script>
-<script src="js/pc-scroll.js"></script>
-<script src="js/chuva-pecas.js"></script>
-<script src="js/pressao-pc.js"></script>
-<div class="payoff" id="payoffPc" aria-hidden="true"><strong>PC LIGADO!</strong><span>RGB no talo · Achadinhos XD-Flavio</span></div>
-</body></html>
+<script src="js/animacoes.js"></script></body></html>
