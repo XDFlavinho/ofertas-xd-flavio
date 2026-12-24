@@ -234,4 +234,5 @@ header .support-corner .heart{display:inline-block;animation:coracao-bate 1.9s e
 .cupom-item span{font-size:.85rem;opacity:.9}
 .cupom-card{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border:1.5px dashed rgba(157,107,255,.7);border-radius:10px;font-size:.85rem}
 .cupom-card button,.cupom-item button{cursor:pointer;white-space:nowrap}
+.cupom-abrir{white-space:nowrap;text-decoration:none;font-weight:600}
 @media(max-width:480px){.cupons-lista{grid-template-columns:1fr}.cupom-item,.cupom-card{flex-direction:column;align-items:stretch;text-align:center}}

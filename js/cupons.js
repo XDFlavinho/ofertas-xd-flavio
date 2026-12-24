@@ -41,8 +41,13 @@ function showCupons(){
   Object.keys(porLoja).forEach(function(loja){
     html+='<h3>'+esc(loja)+'</h3><div class="cupons-lista">';
     porLoja[loja].forEach(function(c){
-      html+='<div class="cupom-item"><div><strong>'+esc(c.codigo)+'</strong><span>'+esc(c.condicao_resumo)+'</span></div>'
-        +'<button type="button" onclick="copiarCupom(\''+esc(c.codigo)+'\',this)">Copiar código</button></div>';
+      if(c.tipo==='ativar_na_conta'){
+        html+='<div class="cupom-item"><div><strong>'+esc(c.beneficio||c.codigo)+'</strong><span>'+esc(c.condicao_resumo)+'</span></div>'
+          +'<a class="cupom-abrir" href="'+esc(c.link_loja||c.fonte_url)+'" target="_blank" rel="noopener">Abrir na loja</a></div>';
+      }else{
+        html+='<div class="cupom-item"><div><strong>'+esc(c.codigo)+'</strong><span>'+esc(c.condicao_resumo)+'</span></div>'
+          +'<button type="button" onclick="copiarCupom(\''+esc(c.codigo)+'\',this)">Copiar código</button></div>';
+      }
     });
     html+='</div>';
   });
