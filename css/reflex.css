@@ -220,3 +220,5 @@ header .support-corner .heart{display:inline-block;animation:coracao-bate 1.9s e
   .letra,.hero h1 .azul,.buy::after,header .support-corner .heart{animation:none!important}
   .reveal{opacity:1;transform:none;transition:none}
 }
+/* Correção 24/12: busca/filtros não ficam grudados por cima dos cards */
+.toolbar{position:static!important;z-index:auto}
