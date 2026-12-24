@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/responsivo.css">
 <link rel="stylesheet" href="css/abertura.css?v=20261224">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/reflex.css?v=20261224c">
+<link rel="stylesheet" href="css/reflex.css?v=20261224d">
 
 </head><body>
 <div class="abertura" id="abertura" aria-hidden="true">
@@ -45,9 +45,11 @@
 <script src="js/abertura.js"></script>
 <header><div class="wrap row"><div class="logo">Achadinhos <span>XD-Flavio</span></div><span class="espacador"></span>
 <button onclick="document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':''}catch(e){}">🌙 Tema</button>
+<button onclick="showCupons()">🎟️ Cupons de desconto</button>
 <button onclick="showFavs()">♥ Minha lista (<span id="favCount">0</span>)</button><a class="support-corner" href="https://livepix.gg/xdflaviooo" target="_blank" rel="noopener" aria-label="Apoie o XD-Flavio via LivePix" title="Apoie o XD-Flavio via LivePix"><span class="heart" aria-hidden="true">💜</span><span><strong>Apoie o XD-Flavio</strong><small>Fortalece o canal com uma doação via LivePix</small></span><span class="go" aria-hidden="true">→</span></a></div></header>
 <main class="wrap">
-<section class="hero"><span class="kicker">PC · GAMES · TECNOLOGIA</span><h1>Achadinho bom some rápido. <span class="azul">Segura o seu.</span></h1><p><strong>ofertas</strong> na Shopee, AliExpress, KaBuM e Mercado Livre. Preço conferido, link direto, sem enrolação — porque ninguém merece pagar caro e ainda sair com a peça errada. Posso receber comissão pelos links, sem custo extra pra você.</p>
+<section id="cuponsBox" class="cupons-box" hidden aria-label="Cupons de desconto"></section>
+<section class="hero"><span class="kicker">PC · GAMES · TECNOLOGIA</span><h1>Achadinho bom some rápido. <span class="azul">Segura o seu.</span></h1><p><strong>6.243 ofertas</strong> na Shopee, AliExpress, KaBuM e Mercado Livre. Preço conferido, link direto, sem enrolação — porque ninguém merece pagar caro e ainda sair com a peça errada. Posso receber comissão pelos links, sem custo extra pra você.</p>
 <div class="toolbar" aria-label="Buscar e filtrar ofertas"><input class="search" id="q" type="search" placeholder="Buscar produto... ex: PS5, monitor, SSD" aria-label="Buscar produto">
 <div class="filters" id="cats"></div>
 <div class="filters"><select id="store"><option value="">Todas as lojas</option><option>Mercado Livre</option></select>
@@ -67,9 +69,11 @@ Achadinhos XD-Flavio · Preços podem mudar na loja · Links de afiliado: posso 
 <script src="dados/mercadolivre.js"></script>
 <script src="dados/kabum.js"></script>
 <script src="dados/montar.js"></script>
+<script src="dados/cupons.js"></script>
 <script src="js/estado.js"></script>
 <script src="js/lojas.js"></script>
 <script src="js/filtros.js"></script>
+<script src="js/cupons.js"></script>
 <script src="js/renderizar.js"></script>
 <script src="js/favoritos.js"></script>
 <script src="js/busca.js"></script>

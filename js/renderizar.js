@@ -5,6 +5,7 @@ let thumb=p.img
  :`<div class="thumb noimg">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}${sm.logo?`<img class="fallback-logo" loading="lazy" decoding="async" src="${sm.logo}" alt="Logo ${sm.name}">`:''}<small>Oferta ${sm.name}</small></div>`;
 return `<article class="card" style="--store:${sm.color};--store-ink:${sm.ink};--store-soft:${sm.soft}">${thumb}
 <div class="body"><div class="meta-row"><span class="cat-chip">${esc(p.cat)}</span><span class="store-badge" aria-label="Loja: ${sm.name}"><span class="dot" aria-hidden="true"></span><span>${sm.name}</span></span></div><h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p><div class="price-row"><div class="price"><small>Preço na loja</small>${esc(p.price)}</div></div>
+${typeof cupomDoCard==='function'?cupomDoCard(p):''}
 <a class="buy" target="_blank" rel="noopener sponsored" href="${esc(p.link)}">Ver oferta na ${sm.name} →</a>
 <div class="actions"><button onclick="toggleFav(${p._i})">${favSet.has(p._i)?'♥ Salvo':'♡ Favoritar'}</button>
 <button onclick="window.open('https://wa.me/?text=${share}','_blank')">WhatsApp</button>

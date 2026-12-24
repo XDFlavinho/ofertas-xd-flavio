@@ -222,3 +222,16 @@ header .support-corner .heart{display:inline-block;animation:coracao-bate 1.9s e
 }
 /* Correção 24/12: busca/filtros não ficam grudados por cima dos cards */
 .toolbar{position:static!important;z-index:auto}
+
+/* Cupons de desconto (24/12) */
+.cupons-box{margin:14px 0;padding:16px;border:2px dashed var(--accent,#9D6BFF);border-radius:16px;background:var(--surface,rgba(157,107,255,.08))}
+.cupons-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cupons-head h2{margin:0;font-size:1.25rem}
+.cupons-nota{opacity:.85;font-size:.9rem}
+.cupons-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cupom-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(157,107,255,.45);border-radius:12px;flex-wrap:wrap}
+.cupom-item strong{display:block;letter-spacing:.04em}
+.cupom-item span{font-size:.85rem;opacity:.9}
+.cupom-card{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border:1.5px dashed rgba(157,107,255,.7);border-radius:10px;font-size:.85rem}
+.cupom-card button,.cupom-item button{cursor:pointer;white-space:nowrap}
+@media(max-width:480px){.cupons-lista{grid-template-columns:1fr}.cupom-item,.cupom-card{flex-direction:column;align-items:stretch;text-align:center}}
