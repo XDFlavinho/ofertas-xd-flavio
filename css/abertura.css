@@ -1,0 +1,26 @@
+/* Abertura animada roxo+preto (24/12) */
+.abertura{position:fixed;inset:0;z-index:999;background:#0B0A10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.abertura-saindo{opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.abertura-eyebrow{color:#B18CFF;font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:0}
+.abertura-titulo{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:clamp(30px,7vw,46px);letter-spacing:-.02em;color:#F4F1FA;margin:6px 16px 0;text-align:center;line-height:1.05;animation:ab-titulo .5s cubic-bezier(.22,1,.36,1) .55s both}
+.abertura-titulo span{color:#B18CFF}
+.abertura-dica{color:#8E84A8;font-weight:600;font-size:13px;margin:2px 0 0;animation:ab-titulo .5s cubic-bezier(.22,1,.36,1) .8s both}
+@keyframes ab-titulo{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.abertura-palco{width:min(88vw,460px)}
+.abertura-palco svg{width:100%;height:auto;display:block;overflow:visible}
+@media(prefers-reduced-motion:reduce){.abertura *{animation:none!important}}
+/* Caminhãozinho de compras chegando */
+.ab-caminhao{animation:ab-chega 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes ab-chega{from{transform:translateX(-340px)}60%{transform:translateX(14px)}100%{transform:translateX(0)}}
+.ab-corpo{animation:ab-quica .5s ease-in-out 1.15s 3}
+@keyframes ab-quica{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ab-roda{transform-origin:center;transform-box:fill-box;animation:ab-gira .55s linear 2.1}
+@keyframes ab-gira{to{transform:rotate(360deg)}}
+.ab-sacola{transform-origin:bottom center;transform-box:fill-box;animation:ab-balanca .5s ease-in-out 1.2s 4}
+@keyframes ab-balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ab-estrada{stroke-dasharray:26 20;animation:ab-estrada .45s linear 3}
+@keyframes ab-estrada{to{stroke-dashoffset:-46}}
+.ab-vento{opacity:0;animation:ab-vento .8s ease-out .15s both}
+@keyframes ab-vento{0%{opacity:0;transform:translateX(30px)}35%{opacity:.8}100%{opacity:0;transform:translateX(-70px)}}
+.ab-puff{opacity:0;animation:ab-puff 1s ease-out .7s both}
+@keyframes ab-puff{0%{opacity:0;transform:translate(0,0) scale(.5)}40%{opacity:.55}100%{opacity:0;transform:translate(-46px,-16px) scale(1.5)}}
