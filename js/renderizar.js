@@ -1,10 +1,11 @@
+function limpaDesc(d){return String(d||'').replace(/: de R\$[^.]*?(?=\.|$)/g,'').replace(/R\$\s?[\d.,]+/g,'').replace(/\s{2,}/g,' ').replace(/\s+([.,])/g,'$1').trim()}
 // Renderização dos cards e da lista em lotes (card/render/showMore).
 function card(p){let share=encodeURIComponent(p.title+' por '+p.price+' '+p.link);let sm=storeMeta(p.store);
 let thumb=p.img
  ?`<div class="thumb">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}${sm.logo?`<span class="store-logo"><img loading="lazy" decoding="async" src="${sm.logo}" alt="Logo ${sm.name}"></span>`:''}<img class="product-img" loading="${p._i<12?'eager':'lazy'}" decoding="async" referrerpolicy="no-referrer" src="${esc(p.img)}" alt="${esc(p.title)}" onerror="this.onerror=null;this.src='${sm.logo}';this.classList.add('fallback-logo')"></div>`
  :`<div class="thumb noimg">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}${sm.logo?`<img class="fallback-logo" loading="lazy" decoding="async" src="${sm.logo}" alt="Logo ${sm.name}">`:''}<small>Oferta ${sm.name}</small></div>`;
 return `<article class="card" style="--store:${sm.color};--store-ink:${sm.ink};--store-soft:${sm.soft}">${thumb}
-<div class="body"><div class="meta-row"><span class="cat-chip">${esc(p.cat)}</span><span class="store-badge" aria-label="Loja: ${sm.name}"><span class="dot" aria-hidden="true"></span><span>${sm.name}</span></span></div><h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p><div class="price-row"><div class="price"><small>Preço na loja</small>${esc(p.price)}</div></div>
+<div class="body"><div class="meta-row"><span class="cat-chip">${esc(p.cat)}</span><span class="store-badge" aria-label="Loja: ${sm.name}"><span class="dot" aria-hidden="true"></span><span>${sm.name}</span></span></div><h3>${esc(p.title)}</h3><p class="desc">${esc(limpaDesc(p.desc))}</p><div class="price-row"><div class="price"><small>Preço na loja</small>${esc(p.price)}</div></div>
 ${typeof cupomDoCard==='function'?cupomDoCard(p):''}
 <a class="buy" target="_blank" rel="noopener sponsored" href="${esc(p.link)}">Ver oferta na ${sm.name} →</a>
 <div class="actions"><button aria-label="Favoritar" title="Favoritar" onclick="toggleFav(${p._i})">${favSet.has(p._i)?'♥':'♡'}</button>
