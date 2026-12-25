@@ -7,9 +7,9 @@ return `<article class="card" style="--store:${sm.color};--store-ink:${sm.ink};-
 <div class="body"><div class="meta-row"><span class="cat-chip">${esc(p.cat)}</span><span class="store-badge" aria-label="Loja: ${sm.name}"><span class="dot" aria-hidden="true"></span><span>${sm.name}</span></span></div><h3>${esc(p.title)}</h3><p class="desc">${esc(p.desc)}</p><div class="price-row"><div class="price"><small>Preço na loja</small>${esc(p.price)}</div></div>
 ${typeof cupomDoCard==='function'?cupomDoCard(p):''}
 <a class="buy" target="_blank" rel="noopener sponsored" href="${esc(p.link)}">Ver oferta na ${sm.name} →</a>
-<div class="actions"><button onclick="toggleFav(${p._i})">${favSet.has(p._i)?'♥ Salvo':'♡ Favoritar'}</button>
-<button onclick="window.open('https://wa.me/?text=${share}','_blank')">WhatsApp</button>
-<button onclick="window.open('https://t.me/share/url?url=${encodeURIComponent(p.link)}&text=${share}','_blank')">Telegram</button></div></div></article>`}
+<div class="actions"><button aria-label="Favoritar" title="Favoritar" onclick="toggleFav(${p._i})">${favSet.has(p._i)?'♥':'♡'}</button>
+<button aria-label="Compartilhar no WhatsApp" title="WhatsApp" onclick="window.open('https://wa.me/?text=${share}','_blank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></button>
+<button aria-label="Compartilhar no Telegram" title="Telegram" onclick="window.open('https://t.me/share/url?url=${encodeURIComponent(p.link)}&text=${share}','_blank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.1 11.8c-1-.3-1-1 .2-1.4l17.4-6.7c.8-.3 1.5.2 1.2.9Z"/></svg></button></div></div></article>`}
 function render(){
  let q=norm(document.getElementById('q').value.trim()),st=document.getElementById('store').value,pr=+document.getElementById('price').value,so=document.getElementById('sort').value;
  let list=P.filter(p=>(!cat||p.cat===cat)&&(!st||p.store===st)&&(!onlyFav||favSet.has(p._i))&&(!q||p._q.includes(q))&&(!pr||(pr>90000?p.num>1500:p.num<=pr)));

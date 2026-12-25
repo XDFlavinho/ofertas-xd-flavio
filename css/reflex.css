@@ -236,3 +236,7 @@ header .support-corner .heart{display:inline-block;animation:coracao-bate 1.9s e
 .cupom-card button,.cupom-item button{cursor:pointer;white-space:nowrap}
 .cupom-abrir{white-space:nowrap;text-decoration:none;font-weight:600}
 @media(max-width:480px){.cupons-lista{grid-template-columns:1fr}.cupom-item,.cupom-card{flex-direction:column;align-items:stretch;text-align:center}}
+
+.actions{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+.actions button{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 0!important;font-size:20px;color:#fff!important}
+.actions button svg{width:22px;height:22px;fill:#fff;display:block}

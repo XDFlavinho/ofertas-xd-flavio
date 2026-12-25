@@ -32,7 +32,7 @@
   (raiz||document).querySelectorAll(".card .actions").forEach(function(actions){
    if(actions.querySelector(".share-btn"))return;
    var b=document.createElement("button");b.type="button";b.className="share-btn";
-   b.textContent="Compartilhar";b.setAttribute("aria-label","Compartilhar esta oferta");
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1a2.9 2.9 0 1 0-.9-1.2l-7 4.1a2.9 2.9 0 1 0 0 3.8l7.1 4.2a2.9 2.9 0 1 0 5-2Z"/></svg>';b.title="Compartilhar";b.setAttribute("aria-label","Compartilhar esta oferta");
    actions.appendChild(b);
   });
  }
