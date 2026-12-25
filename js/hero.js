@@ -4,6 +4,9 @@
  var reduz=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  var hero=document.querySelector(".hero");
  if(!hero||typeof P==="undefined")return;
+ // Contagem do hero calculada dos dados carregados (não desatualiza)
+ var heroTotal=document.getElementById("heroTotal");
+ if(heroTotal)heroTotal.textContent=P.length.toLocaleString("pt-BR")+" ofertas";
  // Spotlight que segue o ponteiro (estilo Magic UI/Aceternity, CSS puro)
  if(!reduz&&window.matchMedia("(hover:hover)").matches){
   var pendente=false;
