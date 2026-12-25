@@ -1,10 +1,8 @@
-<!-- favicon.svg — PC gamer violeta simples do Achadinhos XD-Flavio (desenho próprio). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1e0a38"/>
-  <rect x="17" y="8" width="30" height="48" rx="5" fill="#2a0a4a" stroke="#a855f7" stroke-width="2.5"/>
-  <circle cx="32" cy="21" r="7" fill="none" stroke="#e879f9" stroke-width="2.5"/>
-  <circle cx="32" cy="21" r="2" fill="#e879f9"/>
-  <path d="M32 14v14M25 21h14M27 16l10 10M37 16L27 26" stroke="#c4b5fd" stroke-width="1.6"/>
-  <rect x="22" y="34" width="20" height="6" rx="2" fill="#7c3aed"/>
-  <rect x="22" y="44" width="20" height="3" rx="1.5" fill="#e879f9"/>
+<!-- favicon.svg — Achadinhos XD-Flavio: sacola roxa com coração no preto (desenho próprio). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0B0A10"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#9D6BFF" stroke-width="10"/>
+  <path d="M150 190 h212 l22 238 a26 26 0 0 1 -26 28 H154 a26 26 0 0 1 -26 -28 z" fill="#9D6BFF"/>
+  <path d="M196 190 v-26 a60 60 0 0 1 120 0 v26" fill="none" stroke="#D9C6FF" stroke-width="30" stroke-linecap="round"/>
+  <path d="M256 392 c-52-38-74-60-74-90 a37 37 0 0 1 74-15 a37 37 0 0 1 74 15 c0 30-22 52-74 90z" fill="#fff"/>
 </svg>

@@ -14,7 +14,7 @@ function storeMeta(name){let k=norm(name||'').replace(/!/g,'').trim();return STO
 function storeOptions(){let sel=document.getElementById('store');let counts={};P.forEach(p=>counts[p.store]=(counts[p.store]||0)+1);
  sel.innerHTML='<option value="">Todas as lojas ('+P.length.toLocaleString('pt-BR')+')</option>'+Object.keys(counts).map(st=>`<option value="${esc(st)}">${storeMeta(st).name} (${counts[st].toLocaleString('pt-BR')})</option>`).join('')}
 function drawStores(){let counts={};P.forEach(p=>counts[p.store]=(counts[p.store]||0)+1);let cur=document.getElementById('store').value;
- let order=['KaBuM','AliExpress','Shopee','Mercado Livre'];
+ let order=['KaBuM','Pichau','AliExpress','Shopee','Mercado Livre'];
  let btn=(v,label,count,sm)=>`<button type="button" class="store-btn ${v?'':'all'} ${cur===v?'on':''}" style="--store:${sm?sm.color:'#0047FF'};--store-ink:${sm?sm.ink:'#fff'};--store-soft:${sm?sm.soft:'#eaf4ff'}" onclick="setStore('${v}')" aria-pressed="${cur===v}">${sm&&sm.logo?`<img loading="lazy" decoding="async" src="${sm.logo}" alt="Logo ${sm.name}">`:''}<span class="n">${label}</span><span class="c">${count.toLocaleString('pt-BR')} ofertas</span></button>`;
  document.getElementById('stores').innerHTML=btn('','Todas',P.length,null)+order.map(st=>btn(st,storeMeta(st).name,counts[st]||0,storeMeta(st))).join('')}
 function setStore(v){document.getElementById('store').value=v;onlyFav=false;lim=PAGE;render()}

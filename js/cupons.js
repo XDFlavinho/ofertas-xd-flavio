@@ -29,14 +29,14 @@ function cupomDoCard(p){
   return '<div class="cupom-card"><span>🎟️ <strong>'+esc(c.codigo)+'</strong> · '+esc(c.condicao_resumo)+' <small>(itens selecionados, confere no carrinho)</small></span>'
     +'<button type="button" onclick="copiarCupom(\''+esc(c.codigo)+'\',this)">Copiar</button></div>';
 }
-function showCupons(){
+function showCupons(){if(typeof ativarAba==='function'){ativarAba('cupons');return}renderCupons()}
+function renderCupons(){
   var box=document.getElementById('cuponsBox');
   if(!box)return;
-  if(!box.hidden){box.hidden=true;return}
   var lista=cuponsValidos();
   var porLoja={};
   lista.forEach(function(c){(porLoja[c.loja]=porLoja[c.loja]||[]).push(c)});
-  var html='<div class="cupons-head"><h2>🎟️ Cupons de desconto</h2><button type="button" onclick="showCupons()" aria-label="Fechar cupons">✕</button></div>'
+  var html='<div class="cupons-head"><h2>🎟️ Cupons de desconto</h2></div>'
     +'<p class="cupons-nota">Só cupom publicado pela loja e verificado. Vale para itens selecionados da loja — confere no carrinho antes de fechar.</p>';
   Object.keys(porLoja).forEach(function(loja){
     html+='<h3>'+esc(loja)+'</h3><div class="cupons-lista">';
@@ -53,6 +53,4 @@ function showCupons(){
   });
   if(!lista.length)html+='<p>Nenhum cupom verificado no momento.</p>';
   box.innerHTML=html;
-  box.hidden=false;
-  box.scrollIntoView({behavior:'smooth',block:'start'});
 }

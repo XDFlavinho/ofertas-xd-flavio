@@ -1,0 +1,26 @@
+/* Abas (25/12/2026): navegação por seções, sem página infinita.
+   Roxo+preto do tema vigente; aba ativa roxa. */
+.abas-bar{position:sticky;top:0;z-index:20;background:rgba(11,10,16,.96);backdrop-filter:blur(10px);border-bottom:1.5px solid #2E2A3D}
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;-webkit-overflow-scrolling:touch}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:0 0 auto;border:1.5px solid #2E2A3D!important;background:#17141F;color:#EDE9FA;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;min-height:46px;white-space:nowrap;cursor:pointer;transition:background .25s var(--ease,ease),color .25s var(--ease,ease),border-color .25s var(--ease,ease)}
+.abas button:hover{border-color:#9D6BFF;color:#fff}
+.abas button.on{background:#9D6BFF;border-color:#9D6BFF!important;color:#fff}
+.abas button .n{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:13px}
+.aba[hidden]{display:none!important}
+.aba{animation:aba-entra .3s var(--ease,ease)}
+@keyframes aba-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.aba{animation:none}}
+.painel-aba{margin-top:22px;border:1.5px solid #2E2A3D;border-radius:26px;background:#14111D;padding:34px 28px}
+.painel-aba h2{margin-top:0}
+.painel-aba p{color:#C9C2DE;max-width:640px;font-size:17px}
+.painel-aba .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#9D6BFF;color:#fff;font-weight:800;text-decoration:none;border-radius:14px;padding:15px 26px;min-height:52px}
+.painel-aba .cta:hover{background:#8A52F5}
+.painel-aba .coracao{font-size:44px;line-height:1}
+.more-btn{display:block;margin:28px auto;background:#9D6BFF;color:#fff;border:1.5px solid #9D6BFF;border-radius:14px;padding:16px 30px;font-weight:800;min-height:54px;cursor:pointer}
+.card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@media(max-width:600px){
+  .abas button{padding:9px 14px;font-size:14px;min-height:44px}
+  .painel-aba{padding:24px 18px}
+  .more-btn{width:100%}
+}
