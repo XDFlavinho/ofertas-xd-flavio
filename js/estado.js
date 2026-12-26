@@ -7,4 +7,4 @@ function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function urlSegura(u){try{const x=new URL(u);return x.protocol==='https:'?x.href:'#'}catch(e){return '#'}}
 P.forEach((p,i)=>{p._i=i;p._q=norm(p.title+' '+p.desc+' '+p.cat+' '+p.store)});
-const cats=['',...new Set(P.map(p=>p.cat))];
+const cats=['',...['Roupas Femininas','Roupas Masculinas'].filter(c=>P.some(p=>p.cat===c)),...[...new Set(P.map(p=>p.cat))].filter(c=>c!=='Roupas Femininas'&&c!=='Roupas Masculinas')];
