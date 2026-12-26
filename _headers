@@ -1,0 +1,7 @@
+# Achadinhos: HTML, dados de precos e JS sempre revalidam (sem cache velho de contagem/preco)
+/index.html
+  Cache-Control: no-cache
+/dados/*
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
