@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://achadinhos-xdflavio.netlify.app/sitemap.xml
+Sitemap: https://achadinhos-xdflavio.pages.dev/sitemap.xml
