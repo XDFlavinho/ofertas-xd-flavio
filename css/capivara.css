@@ -10,6 +10,8 @@
   --cap-creme:#fff3d6;--cap-creme2:#f7ead0;--cap-sec:#d9c8f5;--cap-borda:rgba(168,85,247,.35);
 }
 html,body{overflow-x:clip}
+/* Sem zoom de pinca no celular (27/12): rolagem x/y liberada, pinch-zoom fora. */
+html,body{touch-action:pan-x pan-y}
 body{background:var(--cap-fundo)!important;color:var(--cap-creme)!important}
 ::selection{background:var(--cap-roxo2);color:var(--cap-creme)}
 :focus-visible{outline-color:var(--cap-roxo2)}
