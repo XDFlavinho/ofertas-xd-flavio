@@ -66,7 +66,7 @@ $('google').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvi
 $('sair').onclick=()=>signOut(auth);
 window.comprovante=function(s){
  const w=window.open('','_blank');
- w.document.write(`<title>Comprovante InfoTec EF</title><body style="font-family:Arial;padding:30px"><h1>InfoTec EF</h1><p>Serviço: <b>${esc(s.servico)}</b></p><p>Valor: <b>${esc(s.valor)}</b></p><p>Data: ${esc(s.data)}</p><p>Garantia até: ${esc(s.garantiaAte||'-')}</p><p>Franca e Patrocínio Paulista · WhatsApp (16) 99433-5780 (somente mensagens)</p><script>print()<\/script><script src="js/aviso-cookies.js" defer></script>
+ w.document.write(`<title>Comprovante InfoTec EF</title><body style="font-family:Arial;padding:30px"><h1>InfoTec EF</h1><p>Serviço: <b>${esc(s.servico)}</b></p><p>Valor: <b>${esc(s.valor)}</b></p><p>Data: ${esc(s.data)}</p><p>Garantia até: ${esc(s.garantiaAte||'-')}</p><p>Franca e Patrocínio Paulista · WhatsApp (16) 99433-5780 (somente mensagens)</p><script>print()<\/script>
 </body>`);
 };
 onAuthStateChanged(auth,async user=>{
@@ -83,4 +83,4 @@ onAuthStateChanged(auth,async user=>{
   return `<div class="row"><span><b>${esc(s.servico)}</b><br><small class="muted">${esc(s.data)} · ${esc(s.status||'concluído')}</small><br>Garantia: <span class="${valida?'ok':'venc'}">${valida?'válida até '+esc(s.garantiaAte):'vencida'}</span></span><span><b>${esc(s.valor)}</b><br><button class="btn" onclick='comprovante(${JSON.stringify(s).replace(/'/g,"&#39;")})'>Comprovante</button></span></div>`}).join('')
   :'<p class="muted">Nenhum serviço registrado ainda. Depois do conserto, ele aparece aqui com comprovante e garantia.</p>';
 });
-</script></body></html>
+</script><script src="js/aviso-cookies.js" defer></script></body></html>
